@@ -2,6 +2,7 @@ import type { SVGProps } from "react";
 
 export type IconName =
   | "arrow-right"
+  | "bookmark"
   | "bottle"
   | "calendar"
   | "check"
@@ -15,6 +16,7 @@ export type IconName =
   | "search"
   | "shield"
   | "smartphone"
+  | "sliders"
   | "tag"
   | "umbrella"
   | "wallet"
@@ -32,6 +34,10 @@ function IconPaths({ name }: { name: IconName }) {
           <path d="M5 12h14" />
           <path d="m13 6 6 6-6 6" />
         </>
+      );
+    case "bookmark":
+      return (
+        <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V22l-6-3.6L6 22Z" />
       );
     case "bottle":
       return (
@@ -122,6 +128,17 @@ function IconPaths({ name }: { name: IconName }) {
         <>
           <rect width="14" height="20" x="5" y="2" rx="2" />
           <path d="M12 18h.01" />
+        </>
+      );
+    case "sliders":
+      return (
+        <>
+          <path d="M4 6h16" />
+          <path d="M4 12h16" />
+          <path d="M4 18h16" />
+          <circle cx="8" cy="6" r="1.75" fill="currentColor" stroke="none" />
+          <circle cx="15" cy="12" r="1.75" fill="currentColor" stroke="none" />
+          <circle cx="10" cy="18" r="1.75" fill="currentColor" stroke="none" />
         </>
       );
     case "tag":

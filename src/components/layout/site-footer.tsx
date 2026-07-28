@@ -32,11 +32,17 @@ export function SiteFooter() {
             <Link href="/privasi">Privasi</Link>
             <Link href="/faq">FAQ</Link>
           </div>
-          <p className="footer-privacy-note">
-            <Icon name="shield" />
-            Kontak pribadi dan lokasi rinci tidak ditampilkan di web.
-          </p>
         </nav>
+        <aside className="footer-trust-panel" aria-label="Privasi katalog">
+          <div className="footer-trust-heading">
+            <Icon name="shield" />
+            <strong>Data Anda aman</strong>
+          </div>
+          <p>
+            Informasi pribadi tidak ditampilkan di web. Semua hasil berasal dari
+            data publik yang sudah dimoderasi.
+          </p>
+        </aside>
       </div>
       <div className="site-container footer-bottom">
         <span>© 2026 Cari.In · UNU Yogyakarta</span>

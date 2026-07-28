@@ -128,7 +128,7 @@ export default async function ReportsPage({ searchParams }: ReportsPageProps) {
         <ActiveReportFilters filters={filters} />
 
         <div className="reports-layout">
-          <aside aria-label="Filter laporan">
+          <aside aria-label="Filter laporan" id="report-filters">
             <ReportFilterPanel filters={filters} />
           </aside>
 

@@ -1,7 +1,25 @@
 import Image from "next/image";
 
 import { Icon } from "@/components/ui";
+import type { IconName } from "@/components/ui";
 import type { PublicReportListItem } from "@/types/public-report";
+
+function getReportVisualIcon(report: PublicReportListItem): IconName {
+  switch (report.public_category) {
+    case "dompet":
+      return "wallet";
+    case "kunci":
+      return "key";
+    case "dokumen":
+      return "file-check";
+    case "pakaian":
+      return "umbrella";
+    case "tas":
+      return "bottle";
+    default:
+      return "tag";
+  }
+}
 
 export function ReportMedia({
   priority = false,
@@ -15,10 +33,14 @@ export function ReportMedia({
       <div
         className={`public-report-media public-report-media-placeholder public-report-media-${report.type}`}
       >
-        <span className="public-report-media-icon">
-          <Icon name="image-off" />
+        <span aria-hidden="true" className="public-report-media-orbit" />
+        <span aria-hidden="true" className="public-report-media-object">
+          <Icon name={getReportVisualIcon(report)} />
         </span>
-        <span>Foto tidak ditampilkan</span>
+        <span className="public-report-media-copy">
+          <strong>Foto tidak ditampilkan</strong>
+          <small>Informasi publik saja</small>
+        </span>
       </div>
     );
   }

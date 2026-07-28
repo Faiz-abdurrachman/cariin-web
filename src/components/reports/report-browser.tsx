@@ -59,11 +59,61 @@ export function ReportSearchToolbar({
 }: {
   filters: NormalizedPublicReportFilters;
 }) {
+  const quickFilters = [
+    {
+      active: !filters.type && !filters.date,
+      href: buildPublicReportListHref(filters, {
+        date: null,
+        page: 1,
+        type: null,
+      }),
+      label: "Semua",
+    },
+    {
+      active: filters.type === "lost",
+      href: buildPublicReportListHref(filters, {
+        date: null,
+        page: 1,
+        type: "lost",
+      }),
+      label: "Hilang",
+    },
+    {
+      active: filters.type === "found",
+      href: buildPublicReportListHref(filters, {
+        date: null,
+        page: 1,
+        type: "found",
+      }),
+      label: "Ditemukan",
+    },
+    {
+      active: filters.date === "today",
+      href: buildPublicReportListHref(filters, {
+        date: "today",
+        page: 1,
+        type: null,
+      }),
+      label: "Hari ini",
+    },
+    {
+      active: filters.date === "7d",
+      href: buildPublicReportListHref(filters, {
+        date: "7d",
+        page: 1,
+        type: null,
+      }),
+      label: "Minggu ini",
+    },
+  ] as const;
+
   return (
     <form action="/laporan" className="report-search-toolbar" method="get">
       <HiddenFilterFields exclude={["q", "sort", "page"]} filters={filters} />
       <div className="report-search-control">
-        <label htmlFor="report-search">Cari laporan</label>
+        <label className="visually-hidden" htmlFor="report-search">
+          Cari laporan
+        </label>
         <div className="report-search-input-wrap">
           <Icon name="search" />
           <input
@@ -72,7 +122,7 @@ export function ReportSearchToolbar({
             maxLength={100}
             minLength={3}
             name="q"
-            placeholder="Nama atau ciri barang"
+            placeholder="Cari barang, ciri, lokasi, dll."
             type="search"
           />
         </div>
@@ -87,12 +137,34 @@ export function ReportSearchToolbar({
           ))}
         </select>
       </div>
-      <button className="button button-primary report-toolbar-submit" type="submit">
-        Terapkan
+      <button
+        aria-label="Terapkan pencarian"
+        className="button button-primary report-toolbar-submit"
+        type="submit"
+      >
+        <Icon name="arrow-right" />
+        <span className="visually-hidden">Terapkan pencarian</span>
       </button>
       <p className="report-search-privacy">
+        <Icon name="shield" />
         Jangan masukkan nama orang, nomor telepon, NIM, atau email.
       </p>
+      <div className="report-quick-filters" aria-label="Filter cepat">
+        {quickFilters.map((quickFilter) => (
+          <Link
+            aria-current={quickFilter.active ? "page" : undefined}
+            className="report-quick-filter"
+            href={quickFilter.href}
+            key={quickFilter.label}
+          >
+            {quickFilter.label}
+          </Link>
+        ))}
+        <a className="report-quick-filter report-quick-filter-action" href="#report-filters">
+          Filter
+          <Icon name="sliders" />
+        </a>
+      </div>
     </form>
   );
 }
