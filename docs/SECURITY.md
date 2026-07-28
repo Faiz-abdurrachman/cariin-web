@@ -16,7 +16,8 @@ Moving code into a Server Component can hide implementation details from the bro
 - Direct access to raw reports, profiles, conversations, messages, and notifications remains revoked.
 - The view uses a column allowlist and status/time-window filter.
 - No public write grant is proposed.
-- The real data service remains disabled until the projection is applied and tested.
+- The web service is implemented but fails closed until the projection is
+  applied and tested.
 
 The proposal uses an owner-executed security-barrier view so anon does not need underlying raw-table privileges. Switching to `security_invoker` requires a new security design; simply granting raw table access would violate the freeze.
 
@@ -44,13 +45,29 @@ Every future response must pass:
 - Blurred means irreversible server/admin-processed derivative, never CSS blur.
 - Source bucket hardening remains a launch blocker and needs a separate approved change set after mobile compatibility work.
 
+## Presentation bridge boundary
+
+ADR-009 introduces a dedicated private snapshot candidate that is compatible
+with the existing mobile approval call. It publishes an approved title after
+PII-shape screening, mapped category, general location, and date only. Raw
+description, custody, identities, admin notes, source UUID, and source photo URL
+are not copied. Anonymous access remains limited to the owner-executed
+security-barrier allowlist view; anon receives no privilege on the private
+snapshot table or raw mobile tables.
+
+The guard trigger also rejects non-admin publication/status/admin/identity
+field transitions without revoking the direct source CRUD required by the
+installed mobile app.
+
 ## Current limitations and launch blockers
 
-- SQL is not applied.
+- SQL 004 is locally implemented but not remotely applied or role-verified.
 - Existing approved reports are not privacy-backfilled.
 - Mobile does not yet implement the frozen archived history behavior.
 - Archive cron is not proposed/activated.
 - Derivative bucket workflow and source-bucket privacy are not remotely verified.
 - Rate limiting, cache takedown, CSP, and production monitoring remain W6 gates.
 
-These blockers do not prevent a compile-safe W3 foundation, but they prevent production public-data use or launch.
+These blockers do not prevent a presentation-safe minimum publication after an
+approved 004 apply, but they still prevent claiming the broader moderation/media
+system production-complete.

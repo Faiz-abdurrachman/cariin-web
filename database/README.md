@@ -2,6 +2,28 @@
 
 Status seluruh file di direktori ini: **NOT APPLIED**.
 
+## Web MVP presentation bridge (004)
+
+`004-web-mvp-live-sync.sql` is a new standalone compatibility candidate. It
+does not change mobile source or replace mobile RPC signatures. Instead, an
+admin approval snapshots a minimum-safe publication into the dedicated
+`cariin_web_private` schema and exposes only the frozen 13-field view.
+
+The bridge exists because the Web MVP now needs same-database presentation data
+without making raw `reports` anonymous or applying the incompatible historical
+approval trigger. It deliberately publishes no raw description or photo and
+reduces location to a general campus label.
+
+Apply package:
+
+1. `004-web-mvp-live-sync-preflight.sql` (read-only);
+2. `004-web-mvp-live-sync.sql` (transactional mutation; explicit permission);
+3. `004-web-mvp-live-sync-verification.sql` (read-only);
+4. `004-web-mvp-live-sync-rollback.sql` (destructive; separate permission).
+
+Do not apply 001/002/003 together with 004. See
+`../WEB_MVP_LIVE_SYNC_RUNBOOK.md` and ADR-009.
+
 Proposal ini menambahkan field publik secara additive ke `public.reports`, membuat view allowlist `public.public_reports`, statistik agregat, indeks pencarian/filter, dan grant minimum untuk role `anon`. Tidak ada file yang dijalankan ke remote pada Sprint W3.
 
 ## Historical W3 review order — superseded for apply
@@ -41,7 +63,7 @@ Backfill `published_at` dan field publik dilakukan manual bersamaan dengan priva
 W4A completed a documentation-only moderation design review. No SQL file in this
 directory was modified or executed, and no remote preflight was run.
 
-The current W3 proposal remains:
+The historical W3 proposal remains:
 
 ```text
 NOT APPLIED
@@ -94,3 +116,7 @@ See:
 
 W3A-001 and W3A-002 both remain **Open / Not Implemented**. Their design
 disposition is **Needs User Approval**.
+
+The local 004 bridge provides a narrower presentation compatibility path. It
+does not mark either broader W3A finding closed until a remote apply and role
+verification pass.

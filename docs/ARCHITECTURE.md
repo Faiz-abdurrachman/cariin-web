@@ -17,7 +17,10 @@ Next.js server components
 public.public_reports + get_public_stats()
              │ allowlist only
              ▼
-private operational tables and source media
+cariin_web_private.public_report_publications
+             ▲ approval/resolve trigger
+             │
+public.reports (mobile source; never queried by web)
 ```
 
 Server placement is not an authorization mechanism. Both Supabase factories use the same `NEXT_PUBLIC_SUPABASE_ANON_KEY`; the database remains the security boundary.
@@ -34,7 +37,7 @@ src/
 │   ├── public-data/     # Zod allowlist, filters, denylist
 │   ├── supabase/        # browser/server anon clients + DB types
 │   └── utils/
-├── services/            # explicit projection-not-applied boundary
+├── services/            # validated public projection queries
 └── types/               # public DTO and filter contracts
 ```
 
@@ -45,11 +48,20 @@ src/
 - Dynamic params are awaited as required by Next.js 16.
 - Canonical routes are `/laporan`, `/tentang`, and `/privasi` per W2 freeze.
 - English scaffold routes redirect permanently and do not form a second IA.
-- W3 pages never fetch remote data, so build output is independent of Supabase availability.
+- Dashboard/detail are dynamic and fail closed when Supabase or the projection
+  is unavailable; production build remains independent of remote availability.
 
 ## Data access state
 
-`getPublicReports()` and `getPublicReportDetail()` exist with final return types, validate their inputs, and deliberately throw `PublicProjectionUnavailableError`. They must not be replaced with a raw `reports` query. A real implementation is unlocked only after SQL review/apply and contract tests against the deployed view.
+`getPublicReports()` and `getPublicReportDetail()` query only the final view,
+validate every response, and translate missing configuration/view/grants into
+`PublicProjectionUnavailableError`. They never fall back to raw `reports` or
+landing fixtures.
+
+ADR-009 adds a local, not-yet-applied presentation bridge. Existing/future
+approved mobile rows are reduced to a private immutable snapshot; the view
+projects that snapshot. Owner source edits therefore cannot silently rewrite an
+anonymous publication. Description/source media stay excluded.
 
 ## Styling
 

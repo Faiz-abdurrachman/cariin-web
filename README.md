@@ -2,7 +2,7 @@
 
 Public, read-only web surface untuk Cari.In — platform lost and found kampus UNU Yogyakarta. Repository ini terpisah dari sibling `cariin-mobile` dan memakai backend Supabase yang sama melalui dedicated public projection.
 
-Sprint saat ini: **W4 — Design System Primitives & Static Landing Page**.
+Current implementation: **Web MVP read-only + local presentation live-sync bridge**.
 
 ## Stack
 
@@ -69,7 +69,10 @@ Browser / Next.js Server Component
 public.public_reports (allowlisted view)
             │ database-owned projection
             ▼
-public.reports (private source; never queried by web)
+cariin_web_private.public_report_publications
+            ▲ approval/resolve trigger
+            │
+public.reports (mobile source; never queried by web)
 ```
 
 Browser client dan server client sama-sama menggunakan anon key. Menjalankan query di Next.js server tidak menjadikannya privileged backend. Authorization tetap bergantung pada database grants, RLS untuk object yang relevan, dan public projection.
@@ -114,10 +117,11 @@ Canonical W2 routes:
 
 Alias scaffold `/reports`, `/about`, dan `/privacy` hanya melakukan permanent redirect ke route canonical berbahasa Indonesia.
 
-Route `/` sekarang merupakan landing page statis final W4 dan secara eksplisit
-`index, follow`. `/laporan`, detail laporan, serta halaman informasi yang masih
-placeholder tetap `noindex, follow` sampai kontennya selesai dan public data gate
-lulus.
+Route `/` adalah landing page publik. `/laporan` menyediakan search, filter,
+sorting, pagination, responsive result states, dan strict public-view queries.
+`/laporan/[publicId]` menyediakan detail, privacy reminder, mobile deep link,
+dan related reports. Dashboard tetap `noindex, follow`; visible detail metadata
+dibentuk dari DTO publik saja.
 
 ## W4 design system and landing
 
@@ -132,37 +136,34 @@ Preview report memakai fixture sintetis yang diberi label jelas dan hanya
 di-import runtime oleh landing. Fixture tidak menjadi fallback service,
 dashboard, detail, metadata, atau sumber statistik.
 
-## Database proposal
+## Database and live-sync candidate
 
-SQL lokal berada di `database/` dan mencakup:
+SQL lokal berada di `database/`. Historical 001/002/003 tetap not-ready dan
+tidak boleh di-apply. Package 004 yang baru mencakup:
 
-- additive public fields;
+- dedicated private approval snapshot;
 - allowlisted `public.public_reports` view;
 - aggregate statistics RPC;
 - search/filter indexes;
 - least-privilege grants;
-- read-only preflight dan rollback proposal.
+- mobile-compatible transition guard/sync triggers;
+- read-only preflight/verification dan rollback proposal.
 
-**SQL proposal belum di-apply ke remote dan hasil W3A menyatakan proposal belum
-layak apply.** Service data sengaja melempar
-`PUBLIC_PROJECTION_NOT_APPLIED`. Dua High finding pada write/moderation boundary
-harus diselesaikan melalui mobile/backend change set terpisah sebelum apply.
-Detail: [W3A SQL Review](W3A_SQL_REVIEW.md).
+**Tidak ada SQL yang sudah di-apply ke remote.** Package 004 adalah jalur
+presentation-safe yang menjaga mobile source/RPC unchanged, menyembunyikan
+description/photo/location rinci, dan mencegah owner source edit mengubah
+snapshot publik. Ikuti [live-sync runbook](WEB_MVP_LIVE_SYNC_RUNBOOK.md).
 
-## Current sprint status
+## Current implementation status
 
-W4 static exception sudah digunakan setelah izin user: reusable design
-primitives dan landing page statis selesai tanpa remote public data. Baseline
-accessibility, responsive, SEO, component, fixture, route, dan unavailable-
-service tests ditambahkan. Detail implementasi ada di
-[W4 Implementation Report](W4_IMPLEMENTATION_REPORT.md),
-[W4 Accessibility Review](W4_ACCESSIBILITY_REVIEW.md), dan
-[W4 Component Inventory](W4_COMPONENT_INVENTORY.md).
+Landing and complete read-only report browsing are implemented. The service
+queries only `public.public_reports`, validates the strict DTO, and shows an
+honest unavailable state while remote 004 is absent.
 
-Formal database/data-connected gate tetap **Failed** selama W3A-001 dan W3A-002
-High/Open. Database proposal belum layak apply dan service tetap melempar
-`PUBLIC_PROJECTION_NOT_APPLIED`. Lihat
-[W4 Database Boundary Review](W4_DATABASE_BOUNDARY_REVIEW.md).
+The local presentation bridge is implemented but the remote/data-connected gate
+remains **Pending** until preflight, explicit apply permission, and post-apply
+negative role verification succeed. Broader W3A/W4A production findings remain
+separate from this narrow bridge.
 
 ## Out of scope
 
@@ -179,8 +180,7 @@ npm run test
 npm run build
 ```
 
-Build W4 tidak mengambil data remote dan tetap berhasil tanpa `.env.local`.
-Current suite: 4 files, 25/25 tests (12 existing + 13 W4).
+Build tidak mengambil data remote dan tetap berhasil tanpa `.env.local`.
 
 ## Database apply policy
 
