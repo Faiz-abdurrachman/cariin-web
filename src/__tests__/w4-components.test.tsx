@@ -91,6 +91,8 @@ describe("W4 navigation and public labels", () => {
     expect(markup).toContain('aria-current="page"');
     expect(markup).toContain('aria-expanded="false"');
     expect(markup).toContain('aria-controls="mobile-navigation"');
+    expect(markup).toContain("mobile-menu-scrim");
+    expect(markup).toContain('aria-label="Tutup menu navigasi"');
     expect(isNavigationItemActive("/laporan/DemoLost0001", "/laporan")).toBe(
       true,
     );

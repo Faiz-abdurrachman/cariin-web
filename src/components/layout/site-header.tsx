@@ -101,6 +101,14 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
+      <button
+        aria-label="Tutup menu navigasi"
+        className="mobile-menu-scrim"
+        hidden={!isMenuOpen}
+        onClick={() => dispatch({ type: "close" })}
+        tabIndex={-1}
+        type="button"
+      />
       <div className="site-container header-inner">
         <Logo />
         <nav className="desktop-nav" aria-label="Navigasi utama">
@@ -158,7 +166,7 @@ export function SiteHeader() {
             </a>
           </nav>
           <p>
-            Pelaporan dan chat tetap dilakukan secara privat melalui aplikasi.
+            Menemukan petunjuk yang cocok? Lanjutkan dengan aman di aplikasi.
           </p>
         </div>
       </div>

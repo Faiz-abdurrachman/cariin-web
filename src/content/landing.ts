@@ -14,48 +14,48 @@ export interface LandingFaq {
 export const HOW_CARIIN_WORKS: readonly LandingFeature[] = [
   {
     icon: "search",
-    title: "Cari laporan",
+    title: "Cari",
     description:
-      "Gunakan nama, kategori, tanggal, atau lokasi umum untuk mempersempit pencarian.",
+      "Mulai dari nama barang, ciri, atau lokasi terakhir kamu melihatnya.",
   },
   {
     icon: "eye",
-    title: "Buka detail barang",
+    title: "Buka detail",
     description:
-      "Baca informasi publik yang sudah melalui moderasi tanpa melihat identitas pelapor.",
+      "Cocokkan kategori, tanggal, dan lokasi umum tanpa membuka identitas pelapor.",
   },
   {
     icon: "smartphone",
-    title: "Lanjutkan di aplikasi",
+    title: "Hubungi lewat aplikasi",
     description:
-      "Gunakan aplikasi Cari.In untuk berkomunikasi secara privat. Chat tidak tersedia di web.",
+      "Saat ada petunjuk yang cocok, lanjutkan percakapan secara privat di Cari.In.",
   },
   {
     icon: "check",
-    title: "Tandai setelah kembali",
+    title: "Barang kembali",
     description:
-      "Pelapor menandai laporan selesai melalui aplikasi setelah barang ditemukan atau dikembalikan.",
+      "Laporan ditandai selesai setelah barang kembali ke tangan yang tepat.",
   },
 ];
 
 export const LANDING_CAPABILITIES: readonly LandingFeature[] = [
   {
     icon: "file-check",
-    title: "Laporan terverifikasi admin",
+    title: "Terverifikasi admin",
     description:
-      "Konten publik ditinjau sebelum dapat masuk ke katalog pencarian.",
+      "Laporan ditinjau sebelum muncul di pencarian publik.",
   },
   {
     icon: "search",
-    title: "Pencarian berdasarkan kategori",
+    title: "Pencarian terarah",
     description:
-      "Struktur pencarian disiapkan untuk ciri barang dan lokasi umum kampus.",
+      "Nama, ciri, kategori, tanggal, dan area kampus membantu mempersempit hasil.",
   },
   {
     icon: "lock",
-    title: "Komunikasi melalui aplikasi",
+    title: "Komunikasi aman",
     description:
-      "Kontak pribadi tidak dibuka; tindak lanjut tetap berada di kanal Cari.In.",
+      "Kontak pribadi tetap tertutup; tindak lanjut berlangsung di aplikasi.",
   },
 ];
 
@@ -67,23 +67,18 @@ export const SAFETY_FEATURES: readonly LandingFeature[] = [
   },
   {
     icon: "map-pin",
-    title: "Lokasi dibuat umum",
-    description: "Web hanya menampilkan area kampus, bukan titik atau ruang yang rinci.",
+    title: "Lokasi hanya area umum",
+    description: "Area kampus membantu pencarian tanpa membagikan titik yang rinci.",
   },
   {
     icon: "image-off",
-    title: "Foto sensitif dapat disembunyikan",
-    description: "Foto yang tidak aman tidak dikirim ke permukaan publik.",
+    title: "Foto sensitif dapat disamarkan",
+    description: "Foto yang berisiko tidak ditampilkan apa adanya di permukaan publik.",
   },
   {
     icon: "smartphone",
     title: "Chat tetap melalui aplikasi",
     description: "Percakapan tidak dibuka atau dipindahkan ke browser pada MVP.",
-  },
-  {
-    icon: "file-check",
-    title: "Laporan melalui moderasi admin",
-    description: "Status publik tidak menggantikan pemeriksaan dan aturan keamanan.",
   },
 ];
 
@@ -91,26 +86,26 @@ export const LANDING_FAQS: readonly LandingFaq[] = [
   {
     question: "Apakah saya harus login untuk mencari barang?",
     answer:
-      "Tidak. Pencarian laporan publik dapat digunakan tanpa login. Membuat laporan dan mengelola akun tetap melalui aplikasi Cari.In.",
+      "Tidak. Kamu bisa mencari laporan publik langsung dari web. Membuat dan mengelola laporan tetap dilakukan di aplikasi Cari.In.",
   },
   {
     question: "Bagaimana cara menghubungi pelapor?",
     answer:
-      "Buka laporan melalui aplikasi Cari.In untuk memulai percakapan yang privat. Kontak pelapor tidak ditampilkan di web.",
+      "Buka laporan yang cocok lewat aplikasi Cari.In. Kontak pelapor tidak pernah ditampilkan di web.",
   },
   {
     question: "Mengapa lokasi detail tidak ditampilkan?",
     answer:
-      "Lokasi diringkas menjadi area umum kampus untuk membantu pencarian tanpa mengungkap titik rinci atau pergerakan seseorang.",
+      "Lokasi diringkas menjadi area kampus agar tetap membantu tanpa mengungkap titik rinci atau pergerakan seseorang.",
   },
   {
     question: "Apakah semua laporan langsung muncul?",
     answer:
-      "Tidak. Hanya laporan yang sudah melalui moderasi admin dan memenuhi aturan publik yang dapat ditampilkan.",
+      "Tidak. Laporan baru tampil setelah melalui moderasi admin dan memenuhi aturan informasi publik.",
   },
   {
     question: "Bagaimana data pribadi dilindungi?",
     answer:
-      "Identitas, kontak, lokasi rinci, catatan privat, serta foto sumber tidak menjadi bagian dari kontrak data publik.",
+      "Identitas, kontak, lokasi rinci, catatan privat, dan foto sumber tidak menjadi bagian dari data publik.",
   },
 ];

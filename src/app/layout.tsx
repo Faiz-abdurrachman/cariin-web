@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { siteConfig } from "@/config/site";
 
 import "./globals.css";
+
+const jakartaSans = Plus_Jakarta_Sans({
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-jakarta-sans",
+});
 
 export const metadata: Metadata = {
   metadataBase: siteConfig.siteUrl,
@@ -37,7 +44,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html data-scroll-behavior="smooth" lang="id">
+    <html
+      className={jakartaSans.variable}
+      data-scroll-behavior="smooth"
+      lang="id"
+    >
       <body>
         <a className="skip-link" href="#konten-utama">
           Langsung ke konten

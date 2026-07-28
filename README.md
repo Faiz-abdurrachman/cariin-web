@@ -10,7 +10,7 @@ Current implementation: **Web MVP read-only + local presentation live-sync bridg
 - React 19
 - TypeScript strict
 - ESLint
-- Plain CSS dengan design tokens W2
+- Plain CSS dengan three-layer design tokens W4D
 - `@supabase/supabase-js` menggunakan anon key saja
 - Zod untuk runtime contract validation
 - Vitest untuk contract dan negative tests
@@ -123,18 +123,26 @@ sorting, pagination, responsive result states, dan strict public-view queries.
 dan related reports. Dashboard tetap `noindex, follow`; visible detail metadata
 dibentuk dari DTO publik saja.
 
-## W4 design system and landing
+## W4D design system and landing
 
 Primitives tersedia di `src/components/ui/`: Button, Container, Section, Badge,
 Input, SearchField, Card, EmptyState, dan typed inline Icon. Existing SiteHeader
 dan SiteFooter dikembangkan, bukan diduplikasi. Server Components tetap menjadi
-default; hanya SearchField dan SiteHeader memakai state/browser routing.
+default; client state dibatasi pada SearchField, SiteHeader, segmented report
+preview, dan FAQ accordion.
 
-Landing mencakup hero, quick search, lost/found preview, how it works, honest
-non-numeric statistics/capabilities, safety/privacy, FAQ preview, dan footer.
+Landing memakai direction **Quiet Campus Signal** dengan floating glass navbar,
+Spotlight hero search, layered product visual, satu lost/found story section,
+editorial timeline, immersive trust band, safety/privacy split, FAQ, closing CTA,
+dan midnight footer. Strong glass dibatasi pada hero search dan hero device.
 Preview report memakai fixture sintetis yang diberi label jelas dan hanya
 di-import runtime oleh landing. Fixture tidak menjadi fallback service,
 dashboard, detail, metadata, atau sumber statistik.
+
+Aturan visual canonical ada di [WEB_DESIGN_SYSTEM.md](WEB_DESIGN_SYSTEM.md),
+sedangkan behavior responsive/interaksi ada di
+[WEB_UI_UX_SPEC.md](WEB_UI_UX_SPEC.md). Audit dan keputusan sprint ada di dokumen
+`W4D_*` pada root repository.
 
 ## Database and live-sync candidate
 

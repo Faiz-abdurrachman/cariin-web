@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ReportPreviewCard } from "@/components/landing/report-preview-card";
-import {
-  Badge,
-  Button,
-  Container,
-  Icon,
-  SearchField,
-  Section,
-} from "@/components/ui";
+import { FaqAccordion } from "@/components/landing/faq-accordion";
+import { LatestReports } from "@/components/landing/latest-reports";
+import { Button, Container, Icon, SearchField } from "@/components/ui";
+import { siteConfig } from "@/config/site";
 import {
   HOW_CARIIN_WORKS,
   LANDING_CAPABILITIES,
   LANDING_FAQS,
   SAFETY_FEATURES,
 } from "@/content/landing";
-import { siteConfig } from "@/config/site";
 import {
   DEMO_FIXTURE_NOTICE,
   DEMO_PUBLIC_REPORTS,
@@ -32,7 +26,7 @@ const foundReportFixtures = DEMO_PUBLIC_REPORTS.filter(
 export const metadata: Metadata = {
   title: { absolute: "Cari.In — Temukan Barang Hilang di Kampus" },
   description:
-    "Cari.In membantu civitas dan masyarakat mencari laporan barang hilang dan temuan kampus yang sudah melalui moderasi admin.",
+    "Cari laporan, temukan petunjuk, dan hubungkan kembali barang dengan pemiliknya melalui Cari.In.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -46,209 +40,319 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-function LandingFeatureGrid({
-  items,
-  ordered = false,
-}: {
-  items: typeof LANDING_CAPABILITIES | typeof HOW_CARIIN_WORKS;
-  ordered?: boolean;
-}) {
-  const Tag = ordered ? "ol" : "ul";
-
+function HeroProductVisual() {
   return (
-    <Tag className={ordered ? "steps-grid" : "capability-grid"}>
-      {items.map((item, index) => (
-        <li key={item.title}>
-          <span className="feature-icon">
-            <Icon name={item.icon} />
+    <div className="hero-visual" aria-hidden="true">
+      <div className="hero-visual-halo" />
+      <div className="hero-device">
+        <div className="device-island" />
+        <div className="device-topbar">
+          <span className="device-brand-mark">C</span>
+          <strong>Cari.In</strong>
+          <span className="device-safe-state">
+            <Icon name="shield" /> Aman
           </span>
-          {ordered ? <span className="step-number">0{index + 1}</span> : null}
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-        </li>
-      ))}
-    </Tag>
+        </div>
+        <div className="device-greeting">
+          <span>Selamat pagi</span>
+          <strong>Apa yang sedang kamu cari?</strong>
+        </div>
+        <div className="device-search">
+          <Icon name="search" />
+          <span>Dompet hitam</span>
+        </div>
+        <div className="device-filter-row">
+          <span>Hilang</span>
+          <span>Hari ini</span>
+          <span>Area kampus</span>
+        </div>
+        <div className="device-result">
+          <div className="device-result-visual">
+            <Icon name="wallet" />
+          </div>
+          <div>
+            <span className="device-result-type">Kemungkinan cocok</span>
+            <strong>Dompet kanvas hitam</strong>
+            <small>
+              <Icon name="map-pin" /> Perpustakaan Pusat
+            </small>
+          </div>
+        </div>
+        <div className="device-privacy-line">
+          <Icon name="lock" />
+          <span>Kontak tetap privat</span>
+        </div>
+      </div>
+
+      <div className="floating-report floating-report-lost">
+        <span className="floating-report-icon">
+          <Icon name="key" />
+        </span>
+        <div>
+          <span>Hilang · 08.10</span>
+          <strong>Gantungan kunci biru</strong>
+          <small>Parkiran Utama</small>
+        </div>
+      </div>
+
+      <div className="floating-report floating-report-found">
+        <span className="floating-report-icon">
+          <Icon name="bottle" />
+        </span>
+        <div>
+          <span>Ditemukan · hari ini</span>
+          <strong>Botol minum hijau</strong>
+          <small>Gedung Rektorat</small>
+        </div>
+      </div>
+
+      <div className="floating-location-chip">
+        <Icon name="map-pin" />
+        <span>UNU Yogyakarta</span>
+      </div>
+      <div className="floating-match-chip">
+        <Icon name="check" />
+        <span>Petunjuk cocok</span>
+      </div>
+    </div>
   );
 }
 
 export default function Home() {
   return (
-    <main id="konten-utama">
+    <main id="konten-utama" className="landing-page">
       <section className="hero" aria-labelledby="hero-title">
         <Container className="hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Lost &amp; found kampus · dimoderasi admin</p>
-            <h1 id="hero-title">Barang hilang seharusnya punya jalan pulang.</h1>
-            <p className="hero-description">
-              Cari.In membantu civitas dan masyarakat menemukan kembali barang
-              hilang di area kampus. Cari lewat web tanpa membuka identitas atau
-              kontak pribadi pelapor.
+            <p className="hero-kicker">
+              <span /> Lost &amp; found kampus yang lebih aman
             </p>
+            <h1 id="hero-title">
+              Barang hilang tidak harus berakhir hilang.
+            </h1>
+            <p className="hero-description">
+              Cari laporan, temukan petunjuk, dan hubungkan kembali barang dengan
+              pemiliknya melalui Cari.In.
+            </p>
+
+            <SearchField
+              className="hero-search"
+              description="Cari berdasarkan ciri barang atau area umum. Jangan masukkan data pribadi."
+              id="landing-search"
+            />
+            <nav className="hero-quick-filters" aria-label="Filter pencarian cepat">
+              <span>Coba:</span>
+              <Link href="/laporan?type=lost">Hilang</Link>
+              <Link href="/laporan?type=found">Ditemukan</Link>
+              <Link href="/laporan?date=today">Hari ini</Link>
+            </nav>
+
             <div className="hero-actions" aria-label="Aksi utama">
-              <Button href="/laporan?type=lost">Cari Barang</Button>
-              <Button href="/laporan?type=found" variant="secondary">
-                Lihat Barang Ditemukan
-              </Button>
               <Button
                 external
                 href={siteConfig.mobileAppScheme}
                 icon={<Icon className="button-icon" name="smartphone" />}
-                variant="ghost"
               >
-                Buka Aplikasi Cari.In
+                Buka Aplikasi
+              </Button>
+              <Button href="/laporan" variant="secondary">
+                Jelajahi Laporan
               </Button>
             </div>
-            <SearchField className="hero-search" id="landing-search" />
             <ul className="hero-trust-list" aria-label="Komitmen Cari.In">
               <li>
                 <Icon name="check" /> Tanpa login untuk mencari
               </li>
               <li>
-                <Icon name="shield" /> Data kontak tidak ditampilkan
+                <Icon name="shield" /> Kontak tidak ditampilkan
               </li>
             </ul>
           </div>
-          <div className="hero-board" aria-hidden="true">
-            <div className="board-header">
-              <span>Papan pencarian kampus</span>
-              <span className="board-status">Moderasi aktif</span>
+          <HeroProductVisual />
+        </Container>
+      </section>
+
+      <section
+        aria-labelledby="latest-reports-title"
+        className="section reports-story"
+        id="laporan-terbaru"
+      >
+        <Container>
+          <div className="reports-story-heading">
+            <div>
+              <p className="section-kicker">{DEMO_FIXTURE_NOTICE}</p>
+              <h2 id="latest-reports-title">Laporan terbaru, dalam satu pandangan.</h2>
             </div>
-            <div className="board-search-line">
-              <Icon name="search" />
-              <span>Cari berdasarkan ciri barang</span>
+            <p>
+              Mulai dari hal yang paling kamu ingat. Cari.In merangkum ciri,
+              waktu, dan area umum tanpa membuka identitas pelapor.
+            </p>
+          </div>
+          <LatestReports
+            foundReports={foundReportFixtures}
+            lostReports={lostReportFixtures}
+          />
+        </Container>
+      </section>
+
+      <section
+        aria-labelledby="how-it-works-title"
+        className="section process-section"
+        id="cara-kerja"
+      >
+        <Container>
+          <div className="process-heading">
+            <div>
+              <p className="section-kicker">Empat langkah, tanpa berputar-putar</p>
+              <h2 id="how-it-works-title">
+                Dari petunjuk kecil sampai barang kembali.
+              </h2>
             </div>
-            <div className="board-notes">
-              <div className="board-note board-note-lost">
-                <span className="board-note-label">Hilang</span>
-                <Icon name="search" />
-                <strong>Apa ciri yang kamu ingat?</strong>
-                <span>Nama · kategori · tanggal</span>
+            <p>
+              Web membantu kamu menemukan kecocokan. Pelaporan dan percakapan
+              tetap berlangsung secara privat di aplikasi.
+            </p>
+          </div>
+          <ol className="process-timeline">
+            {HOW_CARIIN_WORKS.map((item, index) => (
+              <li key={item.title}>
+                <div className="process-number">0{index + 1}</div>
+                <span className="process-icon">
+                  <Icon name={item.icon} />
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section
+        aria-labelledby="capabilities-title"
+        className="capability-scene"
+        id="keamanan"
+      >
+        <div className="capability-light" />
+        <Container className="capability-layout">
+          <div className="capability-copy">
+            <p className="section-kicker">Lebih tenang saat mencari</p>
+            <h2 id="capabilities-title">
+              Informasi yang berguna. Batas yang tetap jelas.
+            </h2>
+            <p>
+              Cari.In dirancang untuk membantu pencarian tanpa mengubah web
+              publik menjadi ruang yang terlalu terbuka.
+            </p>
+          </div>
+          <ul className="capability-list">
+            {LANDING_CAPABILITIES.map((item) => (
+              <li key={item.title}>
+                <Icon name={item.icon} />
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section
+        aria-labelledby="privacy-title"
+        className="section privacy-field"
+        id="keamanan-privasi"
+      >
+        <Container className="privacy-layout">
+          <div className="privacy-copy">
+            <p className="section-kicker">Privasi bukan catatan kaki</p>
+            <h2 id="privacy-title">Cukup untuk mengenali barang. Bukan pemiliknya.</h2>
+            <p>
+              Kami menampilkan informasi yang membantu pencocokan, lalu menahan
+              detail yang dapat mengidentifikasi atau melacak seseorang.
+            </p>
+            <blockquote>
+              “Cukup informasi untuk mengenali barang, bukan untuk mengenali
+              pemiliknya.”
+            </blockquote>
+            <Link className="privacy-link" href="/privasi">
+              Baca cara kami melindungi data
+              <Icon name="arrow-right" />
+            </Link>
+          </div>
+          <div className="privacy-principles">
+            <div className="privacy-principles-heading">
+              <Icon name="shield" />
+              <div>
+                <span>Prinsip publik Cari.In</span>
+                <strong>Yang tetap privat, tetap privat.</strong>
               </div>
-              <div className="board-note board-note-found">
-                <span className="board-note-label">Ditemukan</span>
-                <Icon name="map-pin" />
-                <strong>Lokasi umum saja</strong>
-                <span>Tanpa titik rinci atau kontak</span>
-              </div>
             </div>
-            <div className="board-safety-line">
-              <Icon name="lock" />
-              <span>Chat dilanjutkan secara privat di aplikasi</span>
-            </div>
+            <ul>
+              {SAFETY_FEATURES.map((feature) => (
+                <li key={feature.title}>
+                  <span className="privacy-check">
+                    <Icon name="check" />
+                  </span>
+                  <div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
 
-      <Section
-        action={
-          <Button href="/laporan?type=lost" variant="ghost">
-            Buka halaman laporan hilang
-          </Button>
-        }
-        description="Kartu berikut memakai fixture lokal yang aman untuk menunjukkan komponen, label, dan status—bukan data produksi."
-        eyebrow={DEMO_FIXTURE_NOTICE}
-        id="laporan-hilang-terbaru"
-        title="Pratinjau laporan barang hilang"
-      >
-        <div className="preview-grid">
-          {lostReportFixtures.map((report) => (
-            <ReportPreviewCard key={report.public_id} report={report} />
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        action={
-          <Button href="/laporan?type=found" variant="ghost">
-            Buka halaman barang ditemukan
-          </Button>
-        }
-        description="Contoh ini terpisah dari service production. Jika projection belum aktif, halaman laporan tetap menampilkan state unavailable yang jujur."
-        eyebrow={DEMO_FIXTURE_NOTICE}
-        id="laporan-ditemukan-terbaru"
-        title="Pratinjau laporan barang ditemukan"
-        tone="muted"
-      >
-        <div className="preview-grid">
-          {foundReportFixtures.map((report) => (
-            <ReportPreviewCard key={report.public_id} report={report} />
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        description="Web membantu menemukan informasi. Percakapan dan pengelolaan laporan tetap berada di aplikasi Cari.In."
-        eyebrow="Alur sederhana"
-        id="cara-kerja"
-        title="Dari pencarian sampai barang kembali"
-      >
-        <LandingFeatureGrid items={HOW_CARIIN_WORKS} ordered />
-      </Section>
-
-      <Section
-        description="Selama public projection belum aktif, Cari.In tidak menampilkan angka seolah-olah berasal dari data langsung."
-        eyebrow="Statistik tanpa angka rekaan"
-        id="statistik"
-        title="Kemampuan yang sedang dipersiapkan"
-        tone="contrast"
-      >
-        <LandingFeatureGrid items={LANDING_CAPABILITIES} />
-      </Section>
-
-      <Section
-        description="Informasi yang membantu pencarian dipisahkan dari data yang dapat mengidentifikasi atau menghubungi seseorang."
-        eyebrow="Aman sejak awal"
-        id="keamanan-privasi"
-        title="Cukup untuk mengenali barang, tidak untuk melacak orang"
-        tone="brand"
-      >
-        <ul className="safety-grid">
-          {SAFETY_FEATURES.map((feature) => (
-            <li key={feature.title}>
-              <span className="safety-feature-icon">
-                <Icon name={feature.icon} />
-              </span>
-              <div>
-                <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="privacy-callout">
-          <Badge tone="brand">Prinsip utama</Badge>
-          <p>
-            Publikasikan informasi minimum yang diperlukan untuk mengenali barang.
-            Jangan publikasikan informasi yang dapat mengidentifikasi, menghubungi,
-            atau melacak seseorang.
-          </p>
-          <Link href="/privasi">
-            Baca kebijakan privasi
-            <Icon className="inline-link-icon" name="arrow-right" />
-          </Link>
-        </div>
-      </Section>
-
-      <Section
-        action={
-          <Button href="/faq" variant="secondary">
-            Lihat semua FAQ
-          </Button>
-        }
-        description="Jawaban singkat untuk menggunakan web publik tanpa salah memahami batas layanannya."
-        eyebrow="Pertanyaan umum"
+      <section
+        aria-labelledby="faq-preview-title"
+        className="section faq-section"
         id="faq-preview"
-        title="Sebelum mulai mencari"
       >
-        <div className="faq-list">
-          {LANDING_FAQS.map((faq) => (
-            <details key={faq.question}>
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </Section>
+        <Container className="faq-layout">
+          <div className="faq-copy">
+            <p className="section-kicker">Sebelum kamu mulai</p>
+            <h2 id="faq-preview-title">Pertanyaan yang biasanya muncul duluan.</h2>
+            <p>
+              Cari dari web tanpa login. Saat perlu menghubungi seseorang,
+              pindah ke ruang yang lebih privat di aplikasi.
+            </p>
+            <Button href="/faq" variant="ghost">
+              Lihat semua FAQ
+            </Button>
+          </div>
+          <FaqAccordion items={LANDING_FAQS} />
+        </Container>
+      </section>
+
+      <section className="closing-section" aria-labelledby="closing-title">
+        <Container>
+          <div className="closing-panel">
+            <div>
+              <p className="section-kicker">Mulai dari satu ciri yang kamu ingat</p>
+              <h2 id="closing-title">Ada barang yang sedang kamu cari?</h2>
+              <p>
+                Telusuri laporan dari web, atau buka Cari.In untuk membuat laporan
+                dan melanjutkan percakapan dengan aman.
+              </p>
+            </div>
+            <div className="closing-actions">
+              <Button
+                external
+                href={siteConfig.mobileAppScheme}
+                icon={<Icon className="button-icon" name="smartphone" />}
+              >
+                Buka Aplikasi
+              </Button>
+              <Button href="/laporan" variant="secondary">
+                Cari Laporan
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
     </main>
   );
 }

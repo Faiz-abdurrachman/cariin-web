@@ -10,49 +10,37 @@ export function SiteFooter() {
       <div className="site-container footer-grid">
         <div className="footer-brand">
           <Logo />
-          <p>
-            Katalog lost &amp; found kampus yang membantu barang menemukan jalan
-            pulang tanpa membuka identitas pribadi.
+          <p className="footer-statement">
+            Barang hilang tidak harus berakhir hilang.
+          </p>
+          <p className="footer-description">
+            Cari laporan kampus, temukan petunjuk, lalu lanjutkan dengan aman
+            lewat aplikasi Cari.In.
           </p>
           <a className="footer-app-link" href={siteConfig.mobileAppScheme}>
             <Icon className="button-icon" name="smartphone" />
             Buka Aplikasi Cari.In
           </a>
         </div>
-        <div>
-          <p className="footer-label">Navigasi</p>
+        <nav className="footer-navigation" aria-label="Navigasi footer">
+          <p className="footer-label">Jelajahi Cari.In</p>
           <div className="footer-links">
             <Link href="/">Beranda</Link>
             <Link href="/laporan">Cari laporan</Link>
-            <Link href="/tentang">Tentang Cari.In</Link>
-          </div>
-        </div>
-        <div>
-          <p className="footer-label">Panduan</p>
-          <div className="footer-links">
-            <Link href="/faq">Pertanyaan umum</Link>
-            <Link href="/privasi">Kebijakan privasi</Link>
             <Link href="/#cara-kerja">Cara kerja</Link>
+            <Link href="/tentang">Tentang</Link>
+            <Link href="/privasi">Privasi</Link>
+            <Link href="/faq">FAQ</Link>
           </div>
-        </div>
-        <div className="footer-safety">
-          <span className="safety-mark">
+          <p className="footer-privacy-note">
             <Icon name="shield" />
-            Privasi dijaga
-          </span>
-          <p>
-            Kontak pribadi dan lokasi detail tidak ditampilkan. Komunikasi tetap
-            berlangsung melalui aplikasi Cari.In.
+            Kontak pribadi dan lokasi rinci tidak ditampilkan di web.
           </p>
-          <Link href="/privasi">
-            Pelajari perlindungan data
-            <Icon className="inline-link-icon" name="arrow-right" />
-          </Link>
-        </div>
+        </nav>
       </div>
       <div className="site-container footer-bottom">
         <span>© 2026 Cari.In · UNU Yogyakarta</span>
-        <span>Lihat · temukan · kembalikan</span>
+        <span>Dibuat untuk membantu barang menemukan jalan pulang.</span>
       </div>
     </footer>
   );

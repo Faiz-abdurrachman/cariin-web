@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, ReactNode } from "react";
 
 import { classNames } from "@/lib/utils/class-names";
 
@@ -7,6 +7,7 @@ interface InputProps
   description?: string | undefined;
   error?: string | undefined;
   id: string;
+  icon?: ReactNode;
   label: string;
 }
 
@@ -16,6 +17,7 @@ export function Input({
   description,
   error,
   id,
+  icon,
   label,
   ...inputProps
 }: InputProps) {
@@ -35,14 +37,22 @@ export function Input({
           {description}
         </p>
       ) : null}
-      <input
-        {...inputProps}
-        aria-describedby={describedBy || undefined}
-        aria-errormessage={errorId}
-        aria-invalid={error ? true : undefined}
-        className="input-control"
-        id={id}
-      />
+      <div
+        className={classNames(
+          "input-control-wrap",
+          icon ? "input-with-icon" : undefined,
+        )}
+      >
+        {icon ? <span className="input-leading-icon">{icon}</span> : null}
+        <input
+          {...inputProps}
+          aria-describedby={describedBy || undefined}
+          aria-errormessage={errorId}
+          aria-invalid={error ? true : undefined}
+          className="input-control"
+          id={id}
+        />
+      </div>
       {error ? (
         <p className="input-error" id={errorId} role="alert">
           {error}

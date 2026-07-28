@@ -9,13 +9,13 @@ export const DEMO_PUBLIC_REPORTS = [
     public_id: "DemoLost0001",
     type: "lost",
     status: "approved",
-    title: "Contoh · Dompet kanvas hitam",
+    title: "Dompet kanvas hitam",
     public_category: "dompet",
     public_location_label: "Perpustakaan Pusat",
     public_location_type: "perpustakaan",
     event_date: "2026-07-26",
     public_description:
-      "Pratinjau kartu untuk barang berwarna hitam dengan penutup ritsleting.",
+      "Dompet berwarna hitam dengan penutup ritsleting dan tekstur kanvas.",
     public_photo_url: null,
     photo_treatment: "hidden",
     published_at: "2026-07-27T09:00:00+07:00",
@@ -25,13 +25,13 @@ export const DEMO_PUBLIC_REPORTS = [
     public_id: "DemoLost0002",
     type: "lost",
     status: "resolved",
-    title: "Contoh · Gantungan kunci biru",
+    title: "Gantungan kunci biru",
     public_category: "kunci",
     public_location_label: "Parkiran Utama",
     public_location_type: "parkiran",
     event_date: "2026-07-24",
     public_description:
-      "Pratinjau status laporan yang sudah ditandai selesai melalui aplikasi.",
+      "Gantungan berwarna biru dengan satu kunci kecil dan pengait logam.",
     public_photo_url: null,
     photo_treatment: "hidden",
     published_at: "2026-07-25T08:30:00+07:00",
@@ -41,13 +41,13 @@ export const DEMO_PUBLIC_REPORTS = [
     public_id: "DemoFound001",
     type: "found",
     status: "approved",
-    title: "Contoh · Botol minum hijau",
+    title: "Botol minum hijau",
     public_category: "lainnya",
     public_location_label: "Gedung Rektorat",
     public_location_type: "gedung",
     event_date: "2026-07-27",
     public_description:
-      "Pratinjau laporan temuan dengan lokasi yang sengaja dibuat umum.",
+      "Botol minum hijau tua dengan tutup hitam ditemukan di area gedung.",
     public_photo_url: null,
     photo_treatment: "hidden",
     published_at: "2026-07-27T15:00:00+07:00",
@@ -57,13 +57,13 @@ export const DEMO_PUBLIC_REPORTS = [
     public_id: "DemoFound002",
     type: "found",
     status: "resolved",
-    title: "Contoh · Payung lipat abu-abu",
+    title: "Payung lipat abu-abu",
     public_category: "lainnya",
     public_location_label: "Masjid Kampus",
     public_location_type: "masjid",
     event_date: "2026-07-23",
     public_description:
-      "Pratinjau laporan temuan yang sudah dikembalikan kepada pemiliknya.",
+      "Payung lipat berwarna abu-abu dengan tali pegangan berwarna hitam.",
     public_photo_url: null,
     photo_treatment: "hidden",
     published_at: "2026-07-24T10:00:00+07:00",
@@ -72,4 +72,4 @@ export const DEMO_PUBLIC_REPORTS = [
 ] as const satisfies readonly PublicReportListItem[];
 
 export const DEMO_FIXTURE_NOTICE =
-  "Contoh tampilan · data demo, bukan laporan langsung";
+  "Pratinjau terkurasi · data demo, bukan laporan langsung";

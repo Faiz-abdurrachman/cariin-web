@@ -24,8 +24,8 @@ export function SearchField({
   description = "Cari berdasarkan nama atau ciri barang, bukan data pribadi.",
   id,
   label = "Cari barang",
-  placeholder = "Contoh: dompet hitam atau kunci motor",
-  submitLabel = "Cari laporan",
+  placeholder = "Cari dompet, laptop, kunci, atau lokasi…",
+  submitLabel = "Cari",
 }: SearchFieldProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -57,6 +57,7 @@ export function SearchField({
         description={description}
         error={error}
         id={id}
+        icon={<Icon name="search" />}
         inputMode="search"
         label={label}
         maxLength={PUBLIC_REPORT_LIMITS.maxSearchLength}
@@ -70,10 +71,7 @@ export function SearchField({
         type="search"
         value={query}
       />
-      <Button
-        icon={<Icon className="button-icon" name="search" />}
-        type="submit"
-      >
+      <Button type="submit">
         {submitLabel}
       </Button>
     </form>
